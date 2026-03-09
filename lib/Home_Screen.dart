@@ -32,8 +32,8 @@ class _HomeScreenState extends State<HomeScreen> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(user.name ?? 'No name available'),
-                Text(email ?? 'No email available', style: TextStyle(fontSize: 10),),
+                Text("${user.username?.title} ${user.username?.first} ${user.username?.last}", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),),
+                Text(user.email ?? 'No email available', style: TextStyle(fontSize: 10),),
                 Text("Phone : " + (user.phone ?? 'No phone available'), style: TextStyle(fontSize: 10),),
                 Text("Nationality : " + (user.nat ?? 'No nationality available'), style: TextStyle(fontSize: 10),),
               ],
@@ -60,20 +60,23 @@ void fetchUser() async {
   final userList = json['results'] as List<dynamic>;
   final transformedUsers = userList.map((e){
 
-    final name = e['name'];
-    final fullName = '${name['first']} ${name['last']}';
-    final email = e['email'];
+    final name = Username(
+      title: e['name']['title'],
+      first: e['name']['first'],
+      last: e['name']['last'],
+    );
+
+    final imail = e['email'];
     final thumbnail = e['picture']['thumbnail'];
     final phone = e['phone'];
     final nat = e['nat'];
     
     return User(
-      name: fullName,
-      email: email,
+      username: name,
+      email: imail,
       thumbnail: thumbnail,
       phone: phone,
       nat: nat,
-
     );
   }).toList();
 
