@@ -1,7 +1,6 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/Services/Api_Home.dart';
 import 'package:flutter_application/User.dart';
-import 'package:http/http.dart' as http;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,6 +11,12 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   List<User> users = [];
+
+  @override
+  void initState() {
+    super.initState();
+    fetchUser();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,49 +46,52 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          fetchUser();
-        },
-        child: const Icon(Icons.add),
-      ),
     );
   }
 
-void fetchUser() async {
-  print('fetching user data...');
-  const url = 'https://randomuser.me/api/?results=100';
-  final uri = Uri.parse(url);
-  final response = await http.get(uri);
-  final body = response.body;
-  final json = jsonDecode(body);
-  final userList = json['results'] as List<dynamic>;
-  final transformedUsers = userList.map((e){
-
-    final name = Username(
-      title: e['name']['title'],
-      first: e['name']['first'],
-      last: e['name']['last'],
-    );
-
-    final imail = e['email'];
-    final thumbnail = e['picture']['thumbnail'];
-    final phone = e['phone'];
-    final nat = e['nat'];
-    
-    return User(
-      username: name,
-      email: imail,
-      thumbnail: thumbnail,
-      phone: phone,
-      nat: nat,
-    );
-  }).toList();
-
+  Future<void> fetchUser() async {
+  final respons = await ApiHome().fetchUser();
   setState(() {
-    users = transformedUsers;
+    users = respons;
   });
+  
+}
+}
 
-  print("fetch user complete");
-}
-}
+// void fetchUser() async {
+//   print('fetching user data...');
+//   const url = 'https://randomuser.me/api/?results=100';
+//   final uri = Uri.parse(url);
+//   final response = await http.get(uri);
+//   final body = response.body;
+//   final json = jsonDecode(body);
+//   final userList = json['results'] as List<dynamic>;
+//   final transformedUsers = userList.map((e){
+
+//     final name = Username(
+//       title: e['name']['title'],
+//       first: e['name']['first'],
+//       last: e['name']['last'],
+//     );
+
+//     final imail = e['email'];
+//     final thumbnail = e['picture']['thumbnail'];
+//     final phone = e['phone'];
+//     final nat = e['nat'];
+    
+//     return User(
+//       username: name,
+//       email: imail,
+//       thumbnail: thumbnail,
+//       phone: phone,
+//       nat: nat,
+//     );
+//   }).toList();
+
+//   setState(() {
+//     users = transformedUsers;
+//   });
+
+//   print("fetch user complete");
+// }
+// }

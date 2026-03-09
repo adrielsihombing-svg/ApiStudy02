@@ -1,3 +1,5 @@
+import 'package:flutter_application/User_name.dart';
+
 class User {
   final String? email;
   final String? thumbnail;
@@ -14,14 +16,3 @@ class User {
   });
 }
 
-class Username {
-  final String? title;
-  final String? first;
-  final String? last;
-
-  Username({
-    this.title,
-    this.first,
-    this.last,
-  });
-}
